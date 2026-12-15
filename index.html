@@ -4,97 +4,464 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#150f3a">
-<title>GlassCoin – Tap to earn coins</title>
+<title>GlassCoin – Tap to Earn</title>
 <style>
-:root{--line:rgba(255,255,255,.4);--t2:rgba(255,255,255,.72);--gold:#ffd45e}
+:root{
+  --line:rgba(255,255,255,.36);
+  --t2:rgba(255,255,255,.72);
+  --gold:#ffd45e;
+  --cyan:#4ff0e6;
+  --pink:#ff6eb4;
+  --coin-hi:#fff3b8;
+  --coin-mid:#ffb21f;
+  --coin-lo:#d97700;
+  --coin-glow:rgba(255,178,31,.42);
+  --coin-ink:rgba(110,60,0,.8);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:#fff;background:#150f3a;overflow-x:hidden;user-select:none;-webkit-user-select:none}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
-.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.9;animation:drift 20s ease-in-out infinite alternate}
-.bg i:nth-child(1){width:60vmax;height:60vmax;background:#6a5cff;left:-18vmax;top:-18vmax}
-.bg i:nth-child(2){width:48vmax;height:48vmax;background:#ff5fa2;right:-16vmax;top:22vh;animation-delay:-7s}
-.bg i:nth-child(3){width:54vmax;height:54vmax;background:#19d3c5;left:8vw;bottom:-26vmax;animation-delay:-13s}
-@keyframes drift{to{transform:translate(9vmax,-7vmax) scale(1.15)}}
-.glass{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--line);border-radius:28px;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.18),0 12px 40px rgba(10,5,50,.35)}
-@supports not (backdrop-filter:blur(1px)){.glass{background:rgba(60,45,140,.85)}}
-main{max-width:460px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:999px;margin-bottom:16px}
-header b{font-size:18px;letter-spacing:-.3px}
-.chip{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
-.view{display:none;flex-direction:column;gap:14px}
+body{
+  font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  color:#fff;
+  background:#150f3a;
+  overflow-x:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+/* Ambient drifting liquid orbs */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(circle at 50% 0%,#241963,#110c2e 75%)}
+.bg i{position:absolute;border-radius:50%;filter:blur(72px);opacity:.85;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:62vmax;height:62vmax;background:#6a5cff;left:-18vmax;top:-18vmax}
+.bg i:nth-child(2){width:50vmax;height:50vmax;background:#ff5fa2;right:-16vmax;top:20vh;animation-delay:-7s}
+.bg i:nth-child(3){width:56vmax;height:56vmax;background:#19d3c5;left:6vw;bottom:-26vmax;animation-delay:-14s}
+@keyframes drift{to{transform:translate(8vmax,-6vmax) scale(1.14)}}
+
+/* Frosted glass surface */
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(26px) saturate(185%);
+  backdrop-filter:blur(26px) saturate(185%);
+  border:1px solid var(--line);
+  border-radius:26px;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.15),0 12px 38px rgba(10,5,50,.36);
+}
+@supports not (backdrop-filter:blur(1px)){.glass{background:rgba(48,36,118,.9)}}
+
+main{
+  max-width:460px;
+  margin:0 auto;
+  padding:max(14px,env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:999px;
+  margin-bottom:14px;
+}
+.brand{display:flex;align-items:center;gap:8px}
+.brand b{font-size:17px;letter-spacing:-.3px}
+.league-pill{
+  font-size:11px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);
+  letter-spacing:.3px;
+  text-transform:uppercase;
+}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.chip{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;font-size:15px}
+.icon-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);
+  color:#fff;font-size:14px;cursor:pointer;
+  display:grid;place-items:center;
+}
+.icon-btn:active{transform:scale(.92)}
+
+/* Views & cards */
+.view{display:none;flex-direction:column;gap:12px}
 .view.on{display:flex}
-.card{padding:18px}
-.muted{color:var(--t2);font-size:14px}
-h2{margin:0 0 2px;font-size:20px;letter-spacing:-.3px}
-.bal{text-align:center;padding:22px 18px 18px}
-.bal .n{font-size:52px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}
-.coin{display:block;margin:10px auto 6px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(255,255,255,.7);cursor:pointer;font-size:84px;font-weight:800;color:rgba(120,70,0,.75);text-shadow:0 2px 0 rgba(255,255,255,.55);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 38%),radial-gradient(circle at 50% 60%,#ffe58a,#ffb21f 70%,#e58900);box-shadow:inset 0 3px 3px rgba(255,255,255,.9),inset 0 -14px 24px rgba(160,80,0,.45),0 22px 50px rgba(255,170,0,.4);transition:transform .12s}
-.coin:active{transform:scale(.93)}
-.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:10px}
-.bar>div{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#fff,var(--gold));transition:width .3s}
+.card{padding:16px 18px}
+.muted{color:var(--t2);font-size:13px}
+h2{margin:0 0 2px;font-size:18px;letter-spacing:-.3px}
+h3{margin:0 0 2px;font-size:16px;letter-spacing:-.2px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-button.btn{font:inherit;font-weight:700;color:#fff;padding:11px 18px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.12));box-shadow:inset 0 1px 1px rgba(255,255,255,.7);white-space:nowrap}
-button.btn:active{transform:scale(.96)}
-button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-button.btn:focus-visible,.tabs button:focus-visible,.coin:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.tabs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;width:min(380px,calc(100% - 32px))}
-.tabs button{flex:1;font:inherit;font-size:12px;font-weight:600;color:var(--t2);background:none;border:0;border-radius:999px;padding:8px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs button span{font-size:20px}
-.tabs button.on{color:#fff;background:rgba(255,255,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
-.pop{position:fixed;z-index:9;pointer-events:none;font-weight:800;font-size:28px;text-shadow:0 2px 12px rgba(0,0,0,.45);transform:translate(-50%,-50%);animation:up .9s ease-out forwards}
-@keyframes up{to{transform:translate(-50%,-240%);opacity:0}}
-@media (prefers-reduced-motion:reduce){.bg i,.pop{animation:none}.coin{transition:none}}
+
+/* Balance & 3D Coin Stage */
+.bal{text-align:center;padding:18px 18px 16px;position:relative;overflow:hidden}
+.bal.fever{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.75),0 0 36px rgba(255,110,180,.45)}
+.bal .n{font-size:48px;font-weight:800;letter-spacing:-1.8px;font-variant-numeric:tabular-nums;line-height:1.1;margin:2px 0}
+
+.combo-wrap{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:6px auto 2px;height:22px;
+}
+.combo-pill{
+  font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
+  transition:transform .15s,background .2s;
+}
+.combo-pill.hot{
+  background:linear-gradient(90deg,#ff5fa2,#ffb21f);
+  border-color:#fff;
+  box-shadow:0 0 14px rgba(255,95,162,.65);
+}
+.combo-mini{width:64px;height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.combo-mini>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .1s linear}
+
+.coin-stage{perspective:700px;margin:8px auto 6px;width:206px;height:206px}
+.coin{
+  position:relative;overflow:hidden;
+  width:100%;height:100%;border-radius:50%;
+  border:2px solid rgba(255,255,255,.78);
+  cursor:pointer;
+  font-size:82px;font-weight:900;
+  color:var(--coin-ink);
+  text-shadow:0 2px 0 rgba(255,255,255,.55);
+  background:
+    radial-gradient(circle at 30% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 38%),
+    radial-gradient(circle at 50% 60%,var(--coin-hi),var(--coin-mid) 70%,var(--coin-lo));
+  box-shadow:
+    inset 0 4px 5px rgba(255,255,255,.92),
+    inset 0 -14px 24px rgba(0,0,0,.32),
+    0 20px 46px var(--coin-glow);
+  transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+  transform-style:preserve-3d;
+}
+.coin::after{
+  content:"";position:absolute;inset:12px;border-radius:50%;
+  border:2px dashed rgba(255,255,255,.42);pointer-events:none;
+}
+.ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  width:30px;height:30px;margin:-15px 0 0 -15px;
+  border:2px solid rgba(255,255,255,.85);
+  animation:rip .55s ease-out forwards;
+}
+@keyframes rip{to{transform:scale(7);opacity:0}}
+
+/* Progress bars */
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px}
+.bar>div{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#fff,var(--gold));transition:width .25s}
+.bar.energy>div{background:linear-gradient(90deg,var(--cyan),#7cf7ff)}
+
+/* 7-day Streak Pills */
+.streak-row{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.s-day{
+  text-align:center;padding:6px 2px;border-radius:12px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  font-size:11px;font-weight:700;color:var(--t2);
+}
+.s-day.done{background:rgba(255,212,94,.26);border-color:var(--gold);color:#fff}
+.s-day.next{background:rgba(255,255,255,.24);border-color:#fff;color:#fff;box-shadow:0 0 12px rgba(255,255,255,.25)}
+
+/* Buttons */
+button.btn{
+  font:inherit;font-size:14px;font-weight:700;color:#fff;
+  padding:10px 16px;border-radius:999px;
+  border:1px solid var(--line);cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.12));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.68);
+  white-space:nowrap;transition:transform .1s,opacity .15s;
+}
+button.btn:active{transform:scale(.95)}
+button.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+button.btn.gold{
+  background:linear-gradient(145deg,#ffe27a,#f59e0b);
+  color:#2b1600;border-color:#fff;
+}
+button.btn.danger{
+  background:linear-gradient(145deg,rgba(255,82,119,.65),rgba(190,24,60,.45));
+  border-color:rgba(255,160,180,.7);
+}
+button.btn:focus-visible,.tabs button:focus-visible,.coin:focus-visible,.icon-btn:focus-visible{
+  outline:3px solid #fff;outline-offset:3px;
+}
+
+/* Boosters grid */
+.boost-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.booster{
+  padding:14px;text-align:left;cursor:pointer;color:#fff;font:inherit;
+  display:flex;flex-direction:column;gap:4px;
+}
+.booster:disabled{opacity:.45;cursor:not-allowed}
+.booster:not(:disabled):active{transform:scale(.97)}
+.booster .b-top{display:flex;align-items:center;justify-content:space-between;font-size:20px}
+.booster .b-cnt{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.18)}
+
+/* Stats grid */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat-box{
+  padding:12px;border-radius:18px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+}
+.stat-box .sv{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+
+/* Import box */
+.import-box{display:none;flex-direction:column;gap:8px;margin-top:10px}
+.import-box.on{display:flex}
+.import-box input{
+  width:100%;padding:10px 12px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(15,10,45,.55);
+  color:#fff;font:inherit;font-size:13px;
+}
+
+/* Bottom Navigation */
+.tabs{
+  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  display:flex;gap:4px;padding:6px;border-radius:999px;
+  width:min(420px,calc(100% - 28px));z-index:20;
+}
+.tabs button{
+  position:relative;flex:1;font:inherit;font-size:11px;font-weight:700;
+  color:var(--t2);background:none;border:0;border-radius:999px;
+  padding:7px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.tabs button span{font-size:18px;line-height:1.1}
+.tabs button.on{color:#fff;background:rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.68)}
+.dot{
+  position:absolute;top:6px;right:24%;width:8px;height:8px;
+  border-radius:50%;background:#ff5fa2;box-shadow:0 0 8px #ff5fa2;
+  display:none;
+}
+.dot.on{display:block}
+
+/* Floating popups & particles */
+.pop{
+  position:fixed;z-index:30;pointer-events:none;
+  font-weight:900;font-size:26px;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+  transform:translate(-50%,-50%);
+  animation:up .85s cubic-bezier(.15,.85,.35,1) forwards;
+}
+.pop.crit{font-size:32px;color:var(--gold)}
+@keyframes up{to{transform:translate(-50%,-235%) scale(1.08);opacity:0}}
+
+.spark{
+  position:fixed;z-index:29;pointer-events:none;
+  width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 8px var(--gold);
+  animation:fly .6s ease-out forwards;
+}
+@keyframes fly{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+
+/* Modal & Toast */
+.modal-bg{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(10,6,32,.68);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.on{display:flex}
+.modal{max-width:360px;width:100%;padding:24px;text-align:center}
+.modal .big{font-size:36px;font-weight:800;color:var(--gold);margin:8px 0}
+
+.toast{
+  position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;
+  transform:translate(-50%,-140%);
+  z-index:60;padding:10px 18px;border-radius:999px;
+  font-size:13px;font-weight:700;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.toast.on{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .bg i,.pop,.ripple,.spark{animation:none}
+  .coin,.toast{transition:none}
+}
 </style>
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
-<main>
-  <header class="glass"><b>GlassCoin</b><span class="chip">◎ <span id="hb">0</span></span></header>
 
-  <section class="view on" id="earn">
-    <div class="glass bal">
-      <div class="muted">Your coins</div>
-      <div class="n" id="bal">0</div>
-      <button class="coin" id="coin" aria-label="Tap to earn coins">G</button>
-      <div class="muted"><span id="pt">1</span> per tap · <span id="ps">0</span> per second</div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-bg" id="offline-modal" role="dialog" aria-modal="true" aria-labelledby="off-title">
+  <div class="glass modal">
+    <div style="font-size:34px">⛏️</div>
+    <h2 id="off-title">Welcome Back!</h2>
+    <p class="muted" id="off-time">Your auto miner worked while you were away.</p>
+    <div class="big">+<span id="off-coins">0</span></div>
+    <button class="btn gold" id="off-claim" style="width:100%">Collect Coins</button>
+  </div>
+</div>
+
+<main>
+  <header class="glass">
+    <div class="brand">
+      <b>GlassCoin</b>
+      <span class="league-pill" id="league-badge">Bronze</span>
     </div>
+    <div class="hdr-right">
+      <span class="chip">◎ <span id="hb">0</span></span>
+      <button class="icon-btn" id="sound-btn" aria-label="Toggle sound effects" title="Toggle sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- EARN VIEW -->
+  <section class="view on" id="earn">
+    <div class="glass bal" id="bal-card">
+      <div class="muted">Your balance</div>
+      <div class="n" id="bal">0</div>
+      <div class="muted"><span id="pt">1</span> per tap · <span id="ps">0</span> per sec</div>
+
+      <div class="combo-wrap">
+        <span class="combo-pill" id="combo-pill">1.0x COMBO</span>
+        <div class="combo-mini"><div id="combo-bar"></div></div>
+      </div>
+
+      <div class="coin-stage">
+        <button class="coin" id="coin" aria-label="Tap to earn coins">G</button>
+      </div>
+
+      <div style="margin-top:8px">
+        <div class="row muted" style="font-size:12px">
+          <span>⚡ Energy: <b style="color:#fff" id="en-cur">500</b> / <span id="en-max">500</span></span>
+          <span>+<span id="en-regen">2</span>/sec</span>
+        </div>
+        <div class="bar energy"><div id="en-bar"></div></div>
+      </div>
+    </div>
+
     <div class="glass card">
-      <div class="row"><h2>Level <span id="lv">1</span></h2><span class="muted" id="lt"></span></div>
+      <div class="row">
+        <h2>Level <span id="lv">1</span></h2>
+        <span class="muted" id="lt">0 / 50</span>
+      </div>
       <div class="bar"><div id="lb"></div></div>
     </div>
-    <div class="glass card row">
-      <div><h2>Daily bonus</h2><div class="muted" id="dm"></div></div>
-      <button class="btn" id="dc">Claim</button>
+
+    <div class="glass card">
+      <div class="row">
+        <div>
+          <h2>Daily Streak</h2>
+          <div class="muted" id="dm">Claim daily to grow your streak.</div>
+        </div>
+        <button class="btn gold" id="dc">Claim</button>
+      </div>
+      <div class="streak-row" id="streak-days"></div>
     </div>
   </section>
 
+  <!-- BOOST VIEW -->
   <section class="view" id="boost">
-    <div class="glass card row">
-      <div><h2>Stronger taps</h2><div class="muted">Level <span id="tl">0</span> · +1 coin per tap</div></div>
-      <button class="btn" id="tb"></button>
+    <div>
+      <div class="muted" style="margin:0 0 8px 4px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Free Daily Boosters</div>
+      <div class="boost-grid">
+        <button class="glass booster" id="turbo-btn">
+          <div class="b-top"><span>🔥</span><span class="b-cnt" id="turbo-cnt">3/3</span></div>
+          <b>Turbo 2x</b>
+          <span class="muted" id="turbo-sub">2x earnings for 30s</span>
+        </button>
+        <button class="glass booster" id="refill-btn">
+          <div class="b-top"><span>⚡</span><span class="b-cnt" id="refill-cnt">3/3</span></div>
+          <b>Full Energy</b>
+          <span class="muted" id="refill-sub">Refill energy to 100%</span>
+        </button>
+      </div>
     </div>
+
+    <div class="muted" style="margin:4px 0 -4px 4px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Upgrades</div>
+
     <div class="glass card row">
-      <div><h2>Auto miner</h2><div class="muted">Level <span id="al">0</span> · +0.5 coins per second</div></div>
-      <button class="btn" id="ab"></button>
+      <div>
+        <h3>👆 Stronger Taps</h3>
+        <div class="muted">Lv <span id="u-tap-lv">0</span> · +1 base coin per tap</div>
+      </div>
+      <button class="btn" id="u-tap-btn"></button>
     </div>
-    <p class="muted" style="text-align:center">The miner keeps earning for up to 1 hour while you are away.</p>
+
+    <div class="glass card row">
+      <div>
+        <h3>⛏️ Auto Miner</h3>
+        <div class="muted">Lv <span id="u-auto-lv">0</span> · +0.5 coins/sec (up to 3h away)</div>
+      </div>
+      <button class="btn" id="u-auto-btn"></button>
+    </div>
+
+    <div class="glass card row">
+      <div>
+        <h3>🔋 Energy Tank</h3>
+        <div class="muted">Lv <span id="u-cap-lv">0</span> · +100 max energy</div>
+      </div>
+      <button class="btn" id="u-cap-btn"></button>
+    </div>
+
+    <div class="glass card row">
+      <div>
+        <h3>⚡ Energy Regen</h3>
+        <div class="muted">Lv <span id="u-reg-lv">0</span> · +1 energy/sec recovery</div>
+      </div>
+      <button class="btn" id="u-reg-btn"></button>
+    </div>
+
+    <div class="glass card row">
+      <div>
+        <h3>🍀 Critical Luck</h3>
+        <div class="muted">Lv <span id="u-crit-lv">0</span> · <span id="u-crit-desc">5% chance for 3x tap</span></div>
+      </div>
+      <button class="btn" id="u-crit-btn"></button>
+    </div>
   </section>
 
+  <!-- QUESTS VIEW -->
+  <section class="view" id="quests">
+    <div class="glass card">
+      <h2>Milestone Quests</h2>
+      <div class="muted">Complete milestones to claim bonus coin rewards.</div>
+    </div>
+    <div id="quest-list" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <!-- WALLET VIEW -->
   <section class="view" id="wallet">
     <div class="glass bal">
-      <div class="muted">Wallet balance</div>
+      <div class="muted">Wallet balance · <span id="w-league">Bronze League</span></div>
       <div class="n" id="wb">0</div>
-      <div class="muted">Earned in total: <span id="wt">0</span></div>
+      <div class="muted">Next league at <span id="w-next">1,000</span> total coins</div>
     </div>
+
+    <div class="glass card">
+      <h2>Lifetime Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="muted">Total Earned</div><div class="sv" id="st-total">0</div></div>
+        <div class="stat-box"><div class="muted">Total Taps</div><div class="sv" id="st-taps">0</div></div>
+        <div class="stat-box"><div class="muted">Critical Hits</div><div class="sv" id="st-crits">0</div></div>
+        <div class="stat-box"><div class="muted">Best Combo</div><div class="sv" id="st-combo">1.0x</div></div>
+        <div class="stat-box"><div class="muted">Offline Mined</div><div class="sv" id="st-offline">0</div></div>
+        <div class="stat-box"><div class="muted">Time Played</div><div class="sv" id="st-time">0m</div></div>
+      </div>
+    </div>
+
     <div class="glass card">
       <h2>Withdraw</h2>
-      <p class="muted">Payouts need a server to verify users. Connect your own backend to turn this on.</p>
-      <button class="btn" disabled>Withdraw coins</button>
+      <p class="muted" style="margin:4px 0 12px">On-chain payouts require backend verification. Connect your server endpoint to enable withdrawals.</p>
+      <button class="btn" disabled>Withdraw Coins</button>
     </div>
-    <div class="glass card row">
-      <div><h2>Reset progress</h2><div class="muted">Clears coins and upgrades on this device.</div></div>
-      <button class="btn" id="reset">Reset</button>
+
+    <div class="glass card">
+      <h2>Save Backup & Reset</h2>
+      <p class="muted" style="margin:4px 0 12px">Transfer your progress to another browser or reset local data.</p>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn" id="export-btn">Export Save</button>
+        <button class="btn" id="import-toggle">Import Save</button>
+        <button class="btn danger" id="reset-btn">Reset</button>
+      </div>
+      <div class="import-box" id="import-box">
+        <input type="text" id="import-input" placeholder="Paste exported GlassCoin save code here..." aria-label="Save code">
+        <button class="btn gold" id="import-apply">Load Save Code</button>
+      </div>
     </div>
   </section>
 </main>
@@ -102,71 +469,598 @@ button.btn:focus-visible,.tabs button:focus-visible,.coin:focus-visible{outline:
 <nav class="tabs glass" aria-label="Sections">
   <button class="on" data-v="earn"><span>◎</span>Earn</button>
   <button data-v="boost"><span>⚡</span>Boost</button>
+  <button data-v="quests"><span>🏆</span>Quests<i class="dot" id="quest-dot"></i></button>
   <button data-v="wallet"><span>👛</span>Wallet</button>
 </nav>
 
 <script>
-const $=s=>document.querySelector(s), K="glasscoin:v1";
-const D={coins:0,total:0,tapLv:0,autoLv:0,last:Date.now(),streak:0,daily:""};
-let S={...D};
-try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e4?(n/1e3).toFixed(1)+"K":Math.floor(n).toLocaleString();
-const perTap=()=>1+S.tapLv, perSec=()=>S.autoLv*.5;
-const tapCost=()=>Math.round(25*Math.pow(1.55,S.tapLv));
-const autoCost=()=>Math.round(60*Math.pow(1.6,S.autoLv));
-const level=()=>Math.floor(Math.sqrt(S.total/50))+1;
-const today=()=>new Date().toDateString();
+const $ = s => document.querySelector(s);
+const K = "glasscoin:v2", K_OLD = "glasscoin:v1";
 
-function earn(n){S.coins+=n;S.total+=n}
-// offline earnings (max 1 hour)
-earn(Math.min((Date.now()-S.last)/1000,3600)*perSec());
+const DEFAULT_STATE = {
+  coins: 0,
+  total: 0,
+  tapLv: 0,
+  autoLv: 0,
+  capLv: 0,
+  regLv: 0,
+  critLv: 0,
+  energy: 500,
+  taps: 0,
+  crits: 0,
+  bestCombo: 1,
+  offlineTotal: 0,
+  playSec: 0,
+  last: Date.now(),
+  streak: 0,
+  daily: "",
+  boosterDay: "",
+  turboLeft: 3,
+  refillLeft: 3,
+  claimedQuests: [],
+  sound: true
+};
 
-function render(){
-  const l=level(),a=50*(l-1)**2,b=50*l*l;
-  ["hb","bal","wb"].forEach(i=>$("#"+i).textContent=fmt(S.coins));
-  $("#wt").textContent=fmt(S.total);
-  $("#pt").textContent=perTap();
-  $("#ps").textContent=perSec().toFixed(1).replace(/\.0$/,"");
-  $("#lv").textContent=l;
-  $("#lt").textContent=fmt(S.total-a)+" / "+fmt(b-a);
-  $("#lb").style.width=((S.total-a)/(b-a)*100)+"%";
-  $("#tl").textContent=S.tapLv; $("#al").textContent=S.autoLv;
-  $("#tb").textContent="Buy · "+fmt(tapCost()); $("#tb").disabled=S.coins<tapCost();
-  $("#ab").textContent="Buy · "+fmt(autoCost()); $("#ab").disabled=S.coins<autoCost();
-  const claimed=S.daily===today(), next=Math.min(S.streak+1,7)*50;
-  $("#dc").disabled=claimed;
-  $("#dc").textContent=claimed?"Claimed":"Claim "+next;
-  $("#dm").textContent=claimed?"Come back tomorrow. Streak: "+S.streak+" days":"Come back daily to grow your streak.";
+let S = { ...DEFAULT_STATE };
+
+// Load & migrate v1 saves seamlessly
+try {
+  const rawV2 = localStorage.getItem(K);
+  const rawV1 = localStorage.getItem(K_OLD);
+  if (rawV2) {
+    Object.assign(S, JSON.parse(rawV2));
+  } else if (rawV1) {
+    const old = JSON.parse(rawV1);
+    Object.assign(S, old);
+  }
+} catch (e) {}
+
+const save = () => {
+  try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {}
+};
+
+// Leagues & dynamic coin skinning
+const LEAGUES = [
+  { name: "Bronze",   min: 0,       hi: "#ffe5a8", mid: "#d4843e", lo: "#8c4a14", glow: "rgba(212,132,62,.42)", ink: "rgba(75,32,0,.82)" },
+  { name: "Silver",   min: 1000,    hi: "#ffffff", mid: "#b8c7d9", lo: "#64748b", glow: "rgba(184,199,217,.45)", ink: "rgba(30,41,59,.82)" },
+  { name: "Gold",     min: 10000,   hi: "#fff3b8", mid: "#ffb21f", lo: "#d97700", glow: "rgba(255,178,31,.48)", ink: "rgba(110,60,0,.82)" },
+  { name: "Platinum", min: 50000,   hi: "#e0ffff", mid: "#5eead4", lo: "#0d9488", glow: "rgba(94,234,212,.48)", ink: "rgba(13,60,55,.85)" },
+  { name: "Diamond",  min: 250000,  hi: "#eef6ff", mid: "#60a5fa", lo: "#2563eb", glow: "rgba(96,165,250,.52)", ink: "rgba(15,35,90,.85)" },
+  { name: "Obsidian", min: 1000000, hi: "#f5d0fe", mid: "#a855f7", lo: "#3b0764", glow: "rgba(168,85,247,.55)", ink: "rgba(255,255,255,.9)" }
+];
+
+function getLeague() {
+  let idx = 0;
+  for (let i = 0; i < LEAGUES.length; i++) {
+    if (S.total >= LEAGUES[i].min) idx = i;
+  }
+  return { current: LEAGUES[idx], next: LEAGUES[idx + 1] || null };
 }
 
-function pop(x,y,t){const e=document.createElement("b");e.className="pop";e.textContent=t;e.style.left=x+"px";e.style.top=y+"px";document.body.append(e);setTimeout(()=>e.remove(),900)}
+// Milestone Quests
+const QUESTS = [
+  { id: "t100",   title: "Warming Up",       desc: "Tap the coin 100 times",         goal: 100,    val: () => S.taps,         reward: 150 },
+  { id: "c1k",    title: "First Thousand",   desc: "Earn 1,000 total coins",         goal: 1000,   val: () => S.total,        reward: 300 },
+  { id: "u3",     title: "Gear Head",        desc: "Buy 3 total upgrades",           goal: 3,      val: () => totalUpgrades(),reward: 400 },
+  { id: "t1k",    title: "Rapid Fingers",    desc: "Tap the coin 1,000 times",       goal: 1000,   val: () => S.taps,         reward: 1200 },
+  { id: "lv5",    title: "Rising Star",      desc: "Reach Level 5",                  goal: 5,      val: () => level(),        reward: 1500 },
+  { id: "c10k",   title: "Gold Rush",        desc: "Earn 10,000 total coins",        goal: 10000,  val: () => S.total,        reward: 2500 },
+  { id: "st3",    title: "Consistent",       desc: "Reach a 3-day daily streak",     goal: 3,      val: () => S.streak,       reward: 2000 },
+  { id: "u15",    title: "Powerhouse",       desc: "Buy 15 total upgrades",          goal: 15,     val: () => totalUpgrades(),reward: 5000 },
+  { id: "t5k",    title: "Tap Master",       desc: "Tap the coin 5,000 times",       goal: 5000,   val: () => S.taps,         reward: 8000 },
+  { id: "c100k",  title: "Glass Tycoon",     desc: "Earn 100,000 total coins",       goal: 100000, val: () => S.total,        reward: 25000 }
+];
 
-$("#coin").addEventListener("pointerdown",e=>{
-  earn(perTap());
-  pop(e.clientX||innerWidth/2,e.clientY||innerHeight/2,"+"+perTap());
-  navigator.vibrate&&navigator.vibrate(8);
-  render();save();
-});
-$("#tb").onclick=()=>{if(S.coins>=tapCost()){S.coins-=tapCost();S.tapLv++;render();save()}};
-$("#ab").onclick=()=>{if(S.coins>=autoCost()){S.coins-=autoCost();S.autoLv++;render();save()}};
-$("#dc").onclick=()=>{
-  if(S.daily===today())return;
-  const yest=new Date(Date.now()-864e5).toDateString();
-  S.streak=S.daily===yest?S.streak+1:1; S.daily=today();
-  earn(Math.min(S.streak,7)*50); render();save();
+// Formatting & formulas
+const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + "B"
+               : n >= 1e6 ? (n / 1e6).toFixed(2) + "M"
+               : n >= 1e4 ? (n / 1e3).toFixed(1) + "K"
+               : Math.floor(n).toLocaleString();
+
+const today = () => new Date().toDateString();
+const totalUpgrades = () => S.tapLv + S.autoLv + S.capLv + S.regLv + S.critLv;
+const perTap = () => 1 + S.tapLv;
+const perSec = () => S.autoLv * 0.5;
+const maxEnergy = () => 500 + S.capLv * 100;
+const energyRegen = () => 2 + S.regLv;
+const critChance = () => Math.min(0.45, 0.05 + S.critLv * 0.02);
+const critMult = () => 3 + S.critLv * 0.5;
+
+const tapCost  = () => Math.round(25 * Math.pow(1.55, S.tapLv));
+const autoCost = () => Math.round(60 * Math.pow(1.60, S.autoLv));
+const capCost  = () => Math.round(80 * Math.pow(1.65, S.capLv));
+const regCost  = () => Math.round(100 * Math.pow(1.70, S.regLv));
+const critCost = () => Math.round(150 * Math.pow(1.75, S.critLv));
+
+const level = () => Math.floor(Math.sqrt(S.total / 50)) + 1;
+
+let combo = 1.0;
+let lastTapAt = 0;
+let turboUntil = 0;
+const turboMult = () => Date.now() < turboUntil ? 2 : 1;
+
+// Reset daily boosters if new calendar day
+function syncDailyBoosters() {
+  if (S.boosterDay !== today()) {
+    S.boosterDay = today();
+    S.turboLeft = 3;
+    S.refillLeft = 3;
+  }
+}
+syncDailyBoosters();
+
+// Web Audio API Synthesizer
+let audioCtx = null;
+function playTone(freq, dur = 0.07, type = "sine", vol = 0.12, slide = 0) {
+  if (!S.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    if (slide) osc.frequency.exponentialRampToValueAtTime(slide, audioCtx.currentTime + dur);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function sfxTap(isCrit) {
+  const pitch = 340 + (combo - 1) * 140;
+  if (isCrit) {
+    playTone(660, 0.12, "triangle", 0.16, 1180);
+  } else {
+    playTone(pitch, 0.055, "sine", 0.1, pitch * 1.25);
+  }
+}
+function sfxBuy() {
+  playTone(520, 0.08, "triangle", 0.13);
+  setTimeout(() => playTone(780, 0.12, "triangle", 0.13), 65);
+}
+function sfxReward() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+    setTimeout(() => playTone(f, 0.14, "triangle", 0.13), i * 70);
+  });
+}
+
+// Toast helper
+let toastTimer = null;
+function showToast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("on"), 2200);
+}
+
+// Earn helper
+function earn(n) {
+  if (n <= 0) return;
+  S.coins += n;
+  S.total += n;
+}
+
+// Offline progress (up to 3 hours)
+(function processOffline() {
+  const now = Date.now();
+  const awaySec = Math.max(0, (now - S.last) / 1000);
+  S.energy = Math.min(maxEnergy(), (S.energy ?? maxEnergy()) + awaySec * energyRegen());
+  const cappedSec = Math.min(awaySec, 10800);
+  const mined = Math.floor(cappedSec * perSec());
+  if (awaySec >= 30 && mined > 0) {
+    earn(mined);
+    S.offlineTotal += mined;
+    const mins = Math.floor(cappedSec / 60);
+    const hrs = Math.floor(mins / 60);
+    const remM = mins % 60;
+    const durLabel = hrs > 0 ? `${hrs}h ${remM}m` : `${Math.max(1, mins)}m`;
+    $("#off-time").textContent = `Your auto miner worked for ${durLabel} while you were away.`;
+    $("#off-coins").textContent = fmt(mined);
+    $("#offline-modal").classList.add("on");
+  }
+  S.last = now;
+})();
+
+$("#off-claim").onclick = () => {
+  $("#offline-modal").classList.remove("on");
+  sfxReward();
+  renderAll();
+  save();
 };
-$("#reset").onclick=()=>{if(confirm("Reset all progress on this device?")){S={...D,last:Date.now()};render();save()}};
 
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tabs button,.view").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");$("#"+b.dataset.v).classList.add("on");
+// Visual popups & crit particles
+function spawnPop(x, y, text, isCrit = false) {
+  const el = document.createElement("b");
+  el.className = "pop" + (isCrit ? " crit" : "");
+  el.textContent = text;
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+  document.body.append(el);
+  setTimeout(() => el.remove(), 860);
+
+  if (isCrit) {
+    for (let i = 0; i < 8; i++) {
+      const sp = document.createElement("i");
+      sp.className = "spark";
+      const ang = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
+      const dist = 48 + Math.random() * 44;
+      sp.style.left = x + "px";
+      sp.style.top = y + "px";
+      sp.style.setProperty("--tx", Math.cos(ang) * dist + "px");
+      sp.style.setProperty("--ty", Math.sin(ang) * dist + "px");
+      document.body.append(sp);
+      setTimeout(() => sp.remove(), 620);
+    }
+  }
+}
+
+// Fast HUD update (runs every 100ms)
+function renderFast() {
+  const tm = turboMult();
+  ["hb", "bal", "wb"].forEach(id => ($("#" + id).textContent = fmt(S.coins)));
+  $("#pt").textContent = fmt(perTap() * tm);
+  $("#ps").textContent = (perSec() * tm).toFixed(1).replace(/\.0$/, "");
+
+  const cap = maxEnergy();
+  $("#en-cur").textContent = Math.floor(S.energy);
+  $("#en-max").textContent = cap;
+  $("#en-regen").textContent = energyRegen();
+  $("#en-bar").style.width = Math.min(100, (S.energy / cap) * 100) + "%";
+
+  const pill = $("#combo-pill");
+  const isFever = combo >= 2.2;
+  pill.textContent = isFever ? `${combo.toFixed(1)}x FEVER` : `${combo.toFixed(1)}x COMBO`;
+  pill.classList.toggle("hot", isFever);
+  $("#bal-card").classList.toggle("fever", isFever);
+  $("#combo-bar").style.width = ((combo - 1) / 2) * 100 + "%";
+
+  const remTurbo = Math.max(0, Math.ceil((turboUntil - Date.now()) / 1000));
+  $("#turbo-sub").textContent = remTurbo > 0 ? `Active: ${remTurbo}s left!` : "2x earnings for 30s";
+}
+
+// Full UI render
+function renderAll() {
+  syncDailyBoosters();
+  renderFast();
+
+  // League styling
+  const { current, next } = getLeague();
+  $("#league-badge").textContent = current.name;
+  $("#w-league").textContent = current.name + " League";
+  $("#w-next").textContent = next ? fmt(next.min) : "MAX";
+  const r = document.documentElement.style;
+  r.setProperty("--coin-hi", current.hi);
+  r.setProperty("--coin-mid", current.mid);
+  r.setProperty("--coin-lo", current.lo);
+  r.setProperty("--coin-glow", current.glow);
+  r.setProperty("--coin-ink", current.ink);
+
+  // Sound icon
+  $("#sound-btn").textContent = S.sound ? "🔊" : "🔇";
+
+  // Level bar
+  const lv = level();
+  const prevReq = 50 * (lv - 1) * (lv - 1);
+  const nextReq = 50 * lv * lv;
+  $("#lv").textContent = lv;
+  $("#lt").textContent = `${fmt(S.total - prevReq)} / ${fmt(nextReq - prevReq)}`;
+  $("#lb").style.width = Math.min(100, ((S.total - prevReq) / (nextReq - prevReq)) * 100) + "%";
+
+  // Daily streak
+  const claimed = S.daily === today();
+  const nextStreak = Math.min(S.streak + 1, 7);
+  const reward = nextStreak * 75;
+  $("#dc").disabled = claimed;
+  $("#dc").textContent = claimed ? "Claimed" : `Claim +${reward}`;
+  $("#dm").textContent = claimed
+    ? `Streak: ${S.streak} day${S.streak === 1 ? "" : "s"} · Come back tomorrow!`
+    : `Day ${nextStreak} reward ready!`;
+
+  const daysWrap = $("#streak-days");
+  daysWrap.innerHTML = "";
+  const activeCount = claimed ? Math.min(S.streak, 7) : Math.min(S.streak, 6);
+  for (let d = 1; d <= 7; d++) {
+    const cell = document.createElement("div");
+    cell.className = "s-day" + (d <= activeCount ? " done" : (!claimed && d === activeCount + 1 ? " next" : ""));
+    cell.innerHTML = `D${d}<br>+${d * 75}`;
+    daysWrap.append(cell);
+  }
+
+  // Daily boosters
+  $("#turbo-cnt").textContent = `${S.turboLeft}/3`;
+  $("#turbo-btn").disabled = S.turboLeft <= 0 || Date.now() < turboUntil;
+  $("#refill-cnt").textContent = `${S.refillLeft}/3`;
+  $("#refill-btn").disabled = S.refillLeft <= 0 || S.energy >= maxEnergy() - 1;
+
+  // Upgrades
+  $("#u-tap-lv").textContent = S.tapLv;
+  $("#u-tap-btn").textContent = "Buy · " + fmt(tapCost());
+  $("#u-tap-btn").disabled = S.coins < tapCost();
+
+  $("#u-auto-lv").textContent = S.autoLv;
+  $("#u-auto-btn").textContent = "Buy · " + fmt(autoCost());
+  $("#u-auto-btn").disabled = S.coins < autoCost();
+
+  $("#u-cap-lv").textContent = S.capLv;
+  $("#u-cap-btn").textContent = "Buy · " + fmt(capCost());
+  $("#u-cap-btn").disabled = S.coins < capCost();
+
+  $("#u-reg-lv").textContent = S.regLv;
+  $("#u-reg-btn").textContent = "Buy · " + fmt(regCost());
+  $("#u-reg-btn").disabled = S.coins < regCost();
+
+  $("#u-crit-lv").textContent = S.critLv;
+  $("#u-crit-desc").textContent = `${Math.round(critChance() * 100)}% chance for ${critMult().toFixed(1)}x tap`;
+  $("#u-crit-btn").textContent = "Buy · " + fmt(critCost());
+  $("#u-crit-btn").disabled = S.coins < critCost();
+
+  // Quests & notification dot
+  let readyCount = 0;
+  const qList = $("#quest-list");
+  qList.innerHTML = "";
+  QUESTS.forEach(q => {
+    const done = S.claimedQuests.includes(q.id);
+    const cur = Math.min(q.goal, q.val());
+    const ready = !done && cur >= q.goal;
+    if (ready) readyCount++;
+
+    const card = document.createElement("div");
+    card.className = "glass card";
+    card.innerHTML = `
+      <div class="row">
+        <div>
+          <h3>${q.title}</h3>
+          <div class="muted">${q.desc} (${fmt(cur)} / ${fmt(q.goal)})</div>
+        </div>
+        <button class="btn ${ready ? "gold" : ""}" ${ready ? "" : "disabled"}>
+          ${done ? "Done ✓" : "+" + fmt(q.reward)}
+        </button>
+      </div>
+      <div class="bar"><div style="width:${(cur / q.goal) * 100}%"></div></div>
+    `;
+    const btn = card.querySelector("button");
+    if (ready) {
+      btn.onclick = () => {
+        if (S.claimedQuests.includes(q.id)) return;
+        S.claimedQuests.push(q.id);
+        earn(q.reward);
+        sfxReward();
+        showToast(`Quest claimed: +${fmt(q.reward)} coins!`);
+        renderAll();
+        save();
+      };
+    }
+    qList.append(card);
+  });
+  $("#quest-dot").classList.toggle("on", readyCount > 0);
+
+  // Wallet stats
+  $("#st-total").textContent = fmt(S.total);
+  $("#st-taps").textContent = fmt(S.taps);
+  $("#st-crits").textContent = fmt(S.crits);
+  $("#st-combo").textContent = S.bestCombo.toFixed(1) + "x";
+  $("#st-offline").textContent = fmt(S.offlineTotal);
+  const mins = Math.floor(S.playSec / 60);
+  const hrs = Math.floor(mins / 60);
+  $("#st-time").textContent = hrs > 0 ? `${hrs}h ${mins % 60}m` : `${mins}m`;
+}
+
+// Coin 3D tilt, ripple, combo & tap handler
+const coinEl = $("#coin");
+let tiltResetTimer = null;
+
+coinEl.addEventListener("pointerdown", e => {
+  const rect = coinEl.getBoundingClientRect();
+  const cx = e.clientX || rect.left + rect.width / 2;
+  const cy = e.clientY || rect.top + rect.height / 2;
+
+  // 3D tilt toward touch coordinates
+  const nx = (cx - rect.left - rect.width / 2) / (rect.width / 2);
+  const ny = (cy - rect.top - rect.height / 2) / (rect.height / 2);
+  coinEl.style.transform = `rotateX(${(-ny * 17).toFixed(1)}deg) rotateY(${(nx * 17).toFixed(1)}deg) scale(0.93)`;
+  clearTimeout(tiltResetTimer);
+  tiltResetTimer = setTimeout(() => { coinEl.style.transform = ""; }, 130);
+
+  // Expanding ripple inside coin
+  const rip = document.createElement("span");
+  rip.className = "ripple";
+  rip.style.left = (cx - rect.left) + "px";
+  rip.style.top = (cy - rect.top) + "px";
+  coinEl.append(rip);
+  setTimeout(() => rip.remove(), 560);
+
+  // Combo escalation
+  const now = Date.now();
+  if (now - lastTapAt < 650) {
+    combo = Math.min(3.0, +(combo + 0.1).toFixed(1));
+  } else if (now - lastTapAt > 1200) {
+    combo = 1.0;
+  }
+  lastTapAt = now;
+  if (combo > S.bestCombo) S.bestCombo = combo;
+
+  // Energy & gain calculation
+  const hasEnergy = S.energy >= 1;
+  if (hasEnergy) S.energy -= 1;
+
+  const isCrit = hasEnergy && Math.random() < critChance();
+  if (isCrit) S.crits++;
+
+  const base = hasEnergy ? perTap() : 1;
+  const gained = Math.max(1, Math.round(base * combo * turboMult() * (isCrit ? critMult() : 1)));
+
+  S.taps++;
+  earn(gained);
+  sfxTap(isCrit);
+
+  const label = isCrit ? `CRIT +${fmt(gained)}!` : (hasEnergy ? `+${fmt(gained)}` : `+1 (Low ⚡)`);
+  spawnPop(cx, cy, label, isCrit);
+  if (navigator.vibrate) navigator.vibrate(isCrit ? [12, 20, 12] : 8);
+
+  renderAll();
+  save();
 });
 
-setInterval(()=>{if(perSec()){earn(perSec()/4);render()}S.last=Date.now()},250);
-setInterval(save,5000);
-addEventListener("pagehide",()=>{S.last=Date.now();save()});
-render();
+// Upgrade purchase helper
+function buyUpgrade(costFn, applyFn) {
+  const cost = costFn();
+  if (S.coins < cost) return;
+  S.coins -= cost;
+  applyFn();
+  sfxBuy();
+  renderAll();
+  save();
+}
+
+$("#u-tap-btn").onclick  = () => buyUpgrade(tapCost,  () => { S.tapLv++; });
+$("#u-auto-btn").onclick = () => buyUpgrade(autoCost, () => { S.autoLv++; });
+$("#u-cap-btn").onclick  = () => buyUpgrade(capCost,  () => { S.capLv++; S.energy += 100; });
+$("#u-reg-btn").onclick  = () => buyUpgrade(regCost,  () => { S.regLv++; });
+$("#u-crit-btn").onclick = () => buyUpgrade(critCost, () => { S.critLv++; });
+
+// Daily Boosters
+$("#turbo-btn").onclick = () => {
+  syncDailyBoosters();
+  if (S.turboLeft <= 0 || Date.now() < turboUntil) return;
+  S.turboLeft--;
+  turboUntil = Date.now() + 30000;
+  sfxReward();
+  showToast("🔥 Turbo 2x activated for 30s!");
+  renderAll();
+  save();
+};
+
+$("#refill-btn").onclick = () => {
+  syncDailyBoosters();
+  if (S.refillLeft <= 0 || S.energy >= maxEnergy() - 1) return;
+  S.refillLeft--;
+  S.energy = maxEnergy();
+  sfxReward();
+  showToast("⚡ Energy fully restored!");
+  renderAll();
+  save();
+};
+
+// Daily Streak Claim
+$("#dc").onclick = () => {
+  if (S.daily === today()) return;
+  const yest = new Date(Date.now() - 864e5).toDateString();
+  S.streak = S.daily === yest ? S.streak + 1 : 1;
+  S.daily = today();
+  const reward = Math.min(S.streak, 7) * 75;
+  earn(reward);
+  sfxReward();
+  showToast(`Day ${S.streak} Streak! +${reward} coins`);
+  renderAll();
+  save();
+};
+
+// Sound Toggle
+$("#sound-btn").onclick = () => {
+  S.sound = !S.sound;
+  if (S.sound) playTone(600, 0.08, "sine", 0.12);
+  renderAll();
+  save();
+};
+
+// Export / Import / Two-step Reset
+$("#export-btn").onclick = async () => {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  try {
+    await navigator.clipboard.writeText(code);
+    showToast("Save code copied to clipboard!");
+  } catch (e) {
+    prompt("Copy your GlassCoin save code:", code);
+  }
+};
+
+$("#import-toggle").onclick = () => {
+  $("#import-box").classList.toggle("on");
+};
+
+$("#import-apply").onclick = () => {
+  const raw = $("#import-input").value.trim();
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (typeof parsed.coins !== "number") throw new Error("Invalid");
+    S = { ...DEFAULT_STATE, ...parsed, last: Date.now() };
+    save();
+    renderAll();
+    $("#import-input").value = "";
+    $("#import-box").classList.remove("on");
+    sfxReward();
+    showToast("Save loaded successfully!");
+  } catch (e) {
+    showToast("Invalid save code.");
+  }
+};
+
+let resetArmed = false;
+let resetTimer = null;
+$("#reset-btn").onclick = () => {
+  const btn = $("#reset-btn");
+  if (!resetArmed) {
+    resetArmed = true;
+    btn.textContent = "Confirm Reset?";
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      resetArmed = false;
+      btn.textContent = "Reset";
+    }, 4000);
+    return;
+  }
+  resetArmed = false;
+  clearTimeout(resetTimer);
+  btn.textContent = "Reset";
+  S = { ...DEFAULT_STATE, last: Date.now() };
+  combo = 1.0;
+  turboUntil = 0;
+  localStorage.removeItem(K_OLD);
+  save();
+  renderAll();
+  showToast("Progress reset.");
+};
+
+// Tab Navigation
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tabs button, .view").forEach(el => el.classList.remove("on"));
+    btn.classList.add("on");
+    $("#" + btn.dataset.v).classList.add("on");
+    renderAll();
+  };
+});
+
+// 100ms game loop for passive income, energy regen, combo decay & timers
+setInterval(() => {
+  const dt = 0.1;
+  S.playSec += dt;
+
+  if (perSec() > 0) {
+    earn(perSec() * dt * turboMult());
+  }
+  if (S.energy < maxEnergy()) {
+    S.energy = Math.min(maxEnergy(), S.energy + energyRegen() * dt);
+  }
+  if (combo > 1.0 && Date.now() - lastTapAt > 1100) {
+    combo = Math.max(1.0, +(combo - 0.1).toFixed(1));
+  }
+
+  S.last = Date.now();
+  renderFast();
+}, 100);
+
+// Periodic full refresh & save
+setInterval(() => { renderAll(); save(); }, 3000);
+addEventListener("pagehide", () => { S.last = Date.now(); save(); });
+
+renderAll();
 </script>
 </body>
 </html>
